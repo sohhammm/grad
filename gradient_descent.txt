@@ -1,0 +1,42 @@
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+# function and gradient
+def f(x):
+    return (x + 3)**2
+
+def grad_f(x):
+    return 2 * (x + 3)
+
+def gradient_descent(start_x=2.0, learning_rate=0.1, max_iter=200, tol=1e-10):
+    x = float(start_x)
+    history = [x]
+    for t in range(max_iter):
+        g = grad_f(x)
+        x_new = x - learning_rate * g
+        history.append(x_new)
+        if abs(x_new - x) < tol:           # convergence check on parameter change
+            return x_new, f(x_new), history, t + 1
+        x = x_new
+    return x, f(x), history, max_iter
+
+# run
+min_x, min_y, steps, iters = gradient_descent(start_x=2.0, learning_rate=0.1, max_iter=200, tol=1e-10)
+print(f"Iterations: {iters}")
+print(f"Local minima at x = {min_x:.10f}")
+print(f"Minimum value y = {min_y:.10f}")
+
+# plot (single figure, no explicit colors/styles)
+xs = np.linspace(-6, 2, 200)
+ys = f(xs)
+
+plt.figure()
+plt.plot(xs, ys, label='y = (x + 3)^2')
+plt.plot(steps, [f(s) for s in steps], marker='o', linestyle='-', label='GD path')
+plt.title("Gradient Descent to find Local Minima")
+plt.xlabel("x"); plt.ylabel("y")
+plt.legend()
+plt.show()
